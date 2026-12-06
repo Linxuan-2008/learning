@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!-- saved from url=(0035)file:///C:/Users/Liu/111/agent.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width , initial-scale=1.0">
+    <title>agent</title>
+    <link rel="stylesheet" href="./agent_files/agent.css">
+    
+</head>
+
+<body> 
+    
+    <body> 
+    
+    <div class="app">
+        
+        <div class="left">
+            <aside>
+            <h2><strong>🦊Assistant</strong></h2>
+            <button id="newchat"><strong>+Creat New Communicate</strong></button>
+            <br>
+            <br>
+            <button id="historyBtn"><strong>History Records</strong></button>
+            <div id="chathisorylist" class="history-list"></div>
+            </aside>
+        </div>
+
+        <div class="main">
+
+            <div class="logo-box">
+                <img src="pictures/1ssssariellogo.png" alt="logo" class="logo">
+                <p><strong>My AI Assistant</strong></p>
+            </div>
+
+            <hr>
+
+            <div class="welcom">
+                <img src="pictures/1ssssariellogo.png" alt="logo" class="llggoo">
+                <p><strong>Hello! My User!</strong></p>
+            </div>
+
+            <p class="welcom-logo">Please Ask Me If You Have Any Question.</p>
+
+            <div class="chat">
+                <textarea id="question" placeholder="Please Enter Text."></textarea>
+
+                <button id="clicksend" type="button" class="send-button"><strong>Send</strong></button>
+
+                <div class="chat-tools">
+                    <label for="photo" title="pleaase enter photos" class="tools"><img src="pictures/上传图片图标老齐版1.png" class="tb"></label>
+                    <input type="file" id="photo" accept="image/*" hidden>
+                    
+                    <label for="videos" title="please enter videos" class="tools"><img src="pictures/上传视频图标老齐版.png" class="tb"></label>
+                    <input type="file" id="videos" accept="video/*" hidden>
+
+                    <button class="tools" id="voiceBtn" title="please speak">
+                    <img src="pictures/语音输入图标老齐版.png" class="tb">
+                    </button>
+                    
+                </div>
+                
+                <div id="mediaPreview"></div>
+                <div id="videoPreview"></div>
+
+                <div id="chatMessage" class="chat-message"></div>
+            </div>
+        
+        </div>
+    
+    </div>
+
+    <script src="./agent.js"></script>
+</body>
+</html>

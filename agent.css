@@ -1,0 +1,255 @@
+.app{
+    display: flex;
+    width: 100%;
+    height: 100vh;
+}
+body{
+    background: url(../Pictures/1795326273039.png);
+}
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+.left {
+    width: 230px;
+    height: 100%;
+    background-color: #dbf7ef;
+    padding: 20px;
+    border-radius: 15px;
+}
+.left button{
+    width: 240px;
+    height: 50px;
+    border-radius: 10px;
+    border: #9aa7a5;
+    background-color: #d0ebe3;
+    color:rgb(4, 97, 97) ;
+    font-weight: 500;
+    box-shadow:0 2px 8px rgba(79, 82, 81, 0.2) ;
+}
+.left button:hover{
+    background-color: #afd8d3;
+}
+
+.chat{
+    width: 600px;
+    margin: 60px auto;
+    outline: none;
+}
+hr{
+    color: #8ce7e9;
+    border-top: 3px solid #00a390;
+}
+textarea{
+    width: 100%;
+    height: 100px;
+    padding: 15px;
+    font-size: 16px;
+    font-family: "幼圆","YouYuan",sans-serif;
+    color: #006f71;
+    font-weight: 600;
+    border: 3px solid #8ce5da;
+    border-radius: 25px;
+    box-shadow:0 2px 8px rgba(0, 0, 0, 0.4) ;
+    resize: vertical;
+    outline: none;
+}
+.chat textarea{
+   background-color:#f6fffc ;
+  
+}
+textarea::placeholder{
+    font-weight: 600;
+    color: cadetblue;
+}
+.send-button{
+    width: 50px;
+    height: 25px;
+    color: rgb(0, 136, 138);
+    background-color: rgb(143, 203, 185);
+    border: 1px solid #8ce5da;
+    border-radius: 25px;
+    box-shadow:0 2px 8px rgba(0, 0, 0, 0.4) ;
+}
+.send-button{
+    font-weight: 400;
+}
+.send-button:hover{
+    background-color: #d7fff7;
+}
+
+.logo-box{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.logo{
+    width: 40px;
+    height: 40px;
+}
+.logo-box p{
+    font-size: 14px;
+    font-weight: 400;
+    color: rgb(2, 94, 94);
+    margin: 0;
+}
+.welcom{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    margin-top: 50px;
+}
+.welcom p{
+    font-size: 32px;
+    font-weight: 400;
+    color: rgb(2, 94, 94);
+    margin-top: 10px;
+}
+.llggoo{
+    width: 60px;
+    height: 60px;
+    /* align-items: center;
+    margin-bottom: 15px; */
+}
+.welcom-logo{
+    color: #8aacae;
+    /* margin-top: 30px; */
+    text-align: center;
+}
+.chat-tools {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: flex-end;
+}
+.tools{
+    border: none;
+    background: transparent;
+    font-size: 22px;
+    padding: 6px;
+}
+.tb{
+    width: 35px;
+    height: 35px;
+}
+.chat-tools button{
+    border: none;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none
+}
+.chat-message{
+    max-height: 320px;
+    overflow-y: auto;
+    margin-top: 15px;
+}
+.chat-message p{
+    background-color:  #d2f9ee;
+    color: #006c5e;
+    font-family: "幼圆","YouYuan",sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+    padding: 10px 15px;
+    margin: 8px 0;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    word-break: break-word;
+    width: 90%;   
+}
+#videoPreview {
+    margin-top: 15px;
+}
+
+#videoPreview video {
+    max-width: 100%;
+    border-radius: 12px;
+}
+/* 语音按钮默认状态 */
+#voiceBtn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    border-radius: 10px;
+    padding: 5px;
+    transition: all 0.3s ease;
+}
+
+/* 鼠标悬停 */
+#voiceBtn:hover {
+    background-color: #e8f8f3;
+}
+
+/* 正在聆听 */
+#voiceBtn.listening {
+    background-color: #c9eee1;
+    box-shadow: 0 0 10px rgba(40, 107, 89, 0.25);
+}
+
+/* 图标大小 */
+#voiceBtn img {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+}
+#voiceBtn.listening img {
+    transform: scale(1.15);
+}
+.history-list {
+    display: none;
+    
+    margin-top: 8px;
+    padding: 8px;
+
+    background-color: #d0ebe3;
+    border-radius: 10px;
+
+    max-height: 250px;
+    overflow-y: auto;
+}
+.history-item{
+    color: rgb(102, 134, 128);
+    padding: 10px;
+    margin-bottom: 5px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 12px;
+}
+.history-item:hover{
+    background-color:  #b8d7d4;
+}
+
+.click-effect {
+    position: fixed;
+    width: 80px;
+    height: 80px;
+
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 99999;
+
+    transform: translate(-50%, -50%);
+    animation: pawShow 0.5s ease-out forwards;
+}
+
+@keyframes pawShow {
+    0% {
+        opacity: 1;
+        scale: 0.3;
+    }
+
+    50% {
+        opacity: 1;
+        scale: 1.1;
+    }
+
+    100% {
+        opacity: 0;
+        scale: 1.4;
+    }
+}
