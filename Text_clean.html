@@ -1,0 +1,80 @@
+<!doctype html>
+<!--
+  简聊 · 页面结构（精简版：已移除 aria-label / aria-hidden 无障碍属性）
+  说明：本版只删掉了 aria-label 和 aria-hidden 两类属性，其余标签、属性、结构与原文件一致。
+  配套：Text.css（样式）、Text_clean.js（交互逻辑）
+  注意：HTML 注释在浏览器渲染出的网页里看不到，需打开源码文件才能看到。
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8f5">
+<title>简聊</title>
+<!-- 引入样式文件；对应 Text_clean.css -->
+<link rel="stylesheet" href="Text_clean.css">
+<!-- 引入脚本；defer 表示等页面结构加载完再执行，避免找不到元素；对应 Text_clean.js -->
+<script src="Text_clean.js" defer></script>
+</head>
+<body>
+<!-- ===== 左侧栏：品牌 + 新建 + 搜索 + 历史列表 ===== -->
+<aside id="sidebar">
+  <!-- 品牌标识（纯展示，JS 不用） -->
+  <div class="brand"><span class="mark">❋</span> 简聊</div>
+  <!-- 新建对话按钮 id=new：JS 绑定 click → switchChat(null) -->
+  <button id="new" class="new"><span>＋</span> 新建对话</button>
+  <!-- 搜索框 id=search：JS 绑定 input → renderHistory() 实时过滤历史 -->
+  <label class="search"><span>⌕</span><input id="search" type="search" placeholder="搜索历史记录"></label>
+  <h2>历史对话</h2>
+  <!-- 历史对话列表 id=history：由 JS 的 renderHistory() 动态填入按钮 -->
+  <nav id="history"></nav>
+  <footer>历史记录保存在当前浏览器</footer>
+</aside>
+<main>
+  <!-- 顶部栏：历史开关 id=toggle（JS 切换侧栏）+ 标题 id=title（JS 设置文字）+ 模式标签（纯展示） -->
+  <header><button id="toggle" aria-controls="sidebar" aria-expanded="false">☰ <span>历史</span></button><strong id="title">新建对话</strong><span class="mode">演示模式</span></header>
+  <!-- 消息滚动容器 id=scroll：JS 的 render() 会把它滚到底部 -->
+  <div id="scroll" class="scroll">
+    <!-- 欢迎页 id=welcome：有对话时由 JS 隐藏（hidden） -->
+    <section id="welcome">
+      <div class="mark hero-mark">❋</div>
+      <h1>今天想聊些什么？</h1>
+      <p>输入消息，或添加图片、视频开始对话。</p>
+      <!-- 推荐提示按钮：data-prompt 的文字由 JS 点击后填入输入框 -->
+      <div class="suggestions">
+        <button data-prompt="帮我整理今天的待办事项">整理待办</button>
+        <button data-prompt="帮我写一份活动邀请">撰写邀请</button>
+        <button data-prompt="帮我梳理一个项目计划">梳理计划</button>
+      </div>
+    </section>
+    <!-- 消息区 id=messages：由 JS 的 render() 动态生成对话气泡 -->
+    <section id="messages" role="log"></section>
+  </div>
+  <!-- ===== 底部输入区 ===== -->
+  <div class="composer-wrap">
+    <!-- 输入表单 id=composer：JS 绑定 submit → 发送消息给后端 -->
+    <form id="composer">
+      <!-- 待发送附件列表 id=attachments：由 JS 的 renderAttachments() 填充 -->
+      <div id="attachments" hidden></div>
+      <!-- 消息输入框 id=message：JS 读取它的值；Enter 发送、Shift+Enter 换行 -->
+      <textarea id="message" rows="2" placeholder="输入消息…"></textarea>
+      <div class="actions">
+        <!-- 图片按钮：JS 点击后触发下面隐藏的 #image 文件选择框 -->
+        <button type="button" id="image-button">图片</button>
+        <!-- 视频按钮：JS 点击后触发下面隐藏的 #video 文件选择框 -->
+        <button type="button" id="video-button">视频</button>
+        <!-- 语音按钮 id=voice：JS 调用浏览器语音识别（SpeechRecognition） -->
+        <button type="button" id="voice" aria-pressed="false">语音输入</button>
+        <!-- 发送按钮：type=submit，触发表单 submit -->
+        <button type="submit" id="send">发送</button>
+      </div>
+      <!-- 隐藏的文件选择框：接受图片/视频，可多选 -->
+      <input id="image" type="file" accept="image/*" multiple hidden>
+      <input id="video" type="file" accept="video/*" multiple hidden>
+    </form>
+    <!-- 状态提示 id=status：JS 在这里显示"正在聆听"、错误等提示 -->
+    <p id="status" role="status">Enter 发送，Shift + Enter 换行</p>
+  </div>
+</main>
+</body>
+</html>
