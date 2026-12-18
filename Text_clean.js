@@ -275,12 +275,6 @@ document.getElementById("toggle").addEventListener("click", () => {
   document.getElementById("toggle").setAttribute("aria-expanded", String(open));
   if (open) document.getElementById("search").focus();
 });
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && document.getElementById("sidebar").classList.contains("open")) {
-    closeHistory();
-    document.getElementById("toggle").focus();
-  }
-});
 message.addEventListener("keydown", (event) => {
   if (event.key !== "Enter" || event.shiftKey || event.isComposing || event.keyCode === 229) return;
   event.preventDefault();
