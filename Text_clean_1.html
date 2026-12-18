@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8f5">
+<title>Simple Chat</title>
+<link rel="stylesheet" href="Text_clean.css">
+<script src="Text_clean.js" defer></script>
+</head>
+<body>
+<aside id="sidebar">
+  <div class="brand"><span class="mark">❋</span> Simple Chat</div>
+  <button id="new" class="new"><span>＋</span> New Chat</button>
+  <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search history"></label>
+  <h2>Chat History</h2>
+  <nav id="history"></nav>
+  <footer>History is saved in this browser</footer>
+</aside>
+<main>
+  <header><button id="toggle" aria-controls="sidebar" aria-expanded="false">☰ <span>History</span></button><strong id="title">New Chat</strong><span class="mode">Demo Mode</span></header>
+  <div id="scroll" class="scroll">
+    <section id="welcome">
+      <div class="mark hero-mark">❋</div>
+      <h1>What would you like to talk about today?</h1>
+      <p>Type a message, or add images or videos to start a conversation.</p>
+      <div class="suggestions">
+        <button data-prompt="Help me organize today's to-do list">Organize To-dos</button>
+        <button data-prompt="Help me write an event invitation">Write Invitation</button>
+        <button data-prompt="Help me outline a project plan">Plan a Project</button>
+      </div>
+    </section>
+    <section id="messages" role="log"></section>
+  </div>
+  <div class="composer-wrap">
+    <form id="composer">
+      <div id="attachments" hidden></div>
+      <textarea id="message" rows="2" placeholder="Type a message…"></textarea>
+      <div class="actions">
+        <button type="button" id="image-button">Image</button>
+        <button type="button" id="video-button">Video</button>
+        <button type="button" id="voice" aria-pressed="false">Voice Input</button>
+        <button type="submit" id="send">Send</button>
+      </div>
+      <input id="image" type="file" accept="image/*" multiple hidden>
+      <input id="video" type="file" accept="video/*" multiple hidden>
+    </form>
+    <p id="status" role="status">Enter to send, Shift + Enter for a new line</p>
+  </div>
+</main>
+</body>
+</html>
