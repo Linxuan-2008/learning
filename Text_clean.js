@@ -37,7 +37,6 @@ function create(tag, content) {
 
 function closeHistory() {
   document.getElementById("sidebar").classList.remove("open");
-  document.getElementById("toggle").setAttribute("aria-expanded", "false");
 }
 
 function switchChat(id) {
@@ -272,7 +271,6 @@ document.getElementById("search").addEventListener("input", renderHistory);
 document.getElementById("new").addEventListener("click", () => switchChat(null));
 document.getElementById("toggle").addEventListener("click", () => {
   const open = document.getElementById("sidebar").classList.toggle("open");
-  document.getElementById("toggle").setAttribute("aria-expanded", String(open));
   if (open) document.getElementById("search").focus();
 });
 message.addEventListener("keydown", (event) => {
