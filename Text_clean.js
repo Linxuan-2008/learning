@@ -12,20 +12,22 @@ let mediaUrls = [];
 let recognition;
 let saving = false;
 
-const database = new Promise((resolve, reject) => {
+const database = new Promise(function (resolve, reject) {
   const request = indexedDB.open("jianliao", 1);
-  request.onupgradeneeded = () => request.result.createObjectStore("conversations", { keyPath: "id" });
-  request.onsuccess = () => resolve(request.result);
-  request.onerror = () => reject(request.error);
+  request.onupgradeneeded = function () {
+    request.result.createObjectStore("conversations", { keyPath: "id" });
+  };
+  request.onsuccess = function () { resolve(request.result); };
+  request.onerror = function () { reject(request.error); };
 });
 
 async function withStore(mode, operation) {
   const db = await database;
-  return new Promise((resolve, reject) => {
+  return new Promise(function (resolve, reject) {
     const transaction = db.transaction("conversations", mode);
     const request = operation(transaction.objectStore("conversations"));
-    transaction.oncomplete = () => resolve(request.result);
-    transaction.onabort = () => reject(transaction.error);
+    transaction.oncomplete = function () { resolve(request.result); };
+    transaction.onabort = function () { reject(transaction.error); };
   });
 }
 
@@ -56,9 +58,12 @@ function switchChat(id) {
 
 function renderHistory() {
   const query = document.getElementById("search").value.trim().toLowerCase();
-  const matches = conversations.filter(({ title, messages }) => {
-    return title.toLowerCase().includes(query) || messages.some(({ text, files }) =>
-      text.toLowerCase().includes(query) || files.some((file) => file.name.toLowerCase().includes(query)));
+  const matches = conversations.filter(function ({ title, messages }) {
+    return title.toLowerCase().includes(query) || messages.some(function ({ text, files }) {
+      return text.toLowerCase().includes(query) || files.some(function (file) {
+        return file.name.toLowerCase().includes(query);
+      });
+    });
   });
 
   historyList.replaceChildren();
@@ -70,7 +75,7 @@ function renderHistory() {
     const button = create("button", chat.title);
     button.title = chat.title;
     if (chat.id === currentId) button.classList.add("active");
-    button.addEventListener("click", () => switchChat(chat.id));
+    button.addEventListener("click", function () { switchChat(chat.id); });
     historyList.append(button);
   }
 }
@@ -83,9 +88,9 @@ function renderAttachments() {
     const button = create("button", file.name + " ×");
     button.type = "button";
     button.title = file.name;
-    button.addEventListener("click", () => {
+    button.addEventListener("click", function () {
       if (saving) return;
-      attachments = attachments.filter((item) => item !== file);
+      attachments = attachments.filter(function (item) { return item !== file; });
       renderAttachments();
     });
     list.append(button);
@@ -93,7 +98,7 @@ function renderAttachments() {
 }
 
 function render() {
-  const chat = conversations.find(({ id }) => id === currentId);
+  const chat = conversations.find(function ({ id }) { return id === currentId; });
   document.getElementById("title").textContent = chat?.title || "新建对话";
   document.getElementById("welcome").hidden = Boolean(chat);
   messages.replaceChildren();
@@ -117,7 +122,7 @@ function render() {
         media.playsInline = true;
         media.preload = "metadata";
       }
-      media.addEventListener("error", () => {
+      media.addEventListener("error", function () {
         media.replaceWith(create("p", "无法预览附件 " + file.name));
       });
       bubble.append(media);
@@ -132,8 +137,8 @@ function render() {
 
 async function loadHistory() {
   try {
-    conversations = (await withStore("readonly", (store) => store.getAll()))
-      .sort((a, b) => b.updated - a.updated);
+    conversations = (await withStore("readonly", function (store) { return store.getAll(); }))
+      .sort(function (a, b) { return b.updated - a.updated; });
     renderHistory();
   } catch {
     noticeEl.textContent = "无法读取浏览器历史记录。";
@@ -165,7 +170,7 @@ async function askBackend(text, files) {
   }
 }
 
-document.getElementById("composer").addEventListener("submit", async (event) => {
+document.getElementById("composer").addEventListener("submit", async function (event) {
   event.preventDefault();
   const text = message.value.trim();
   if (saving || (!text && !attachments.length)) return;
@@ -179,7 +184,7 @@ document.getElementById("composer").addEventListener("submit", async (event) => 
   message.readOnly = true;
   try {
     await ready;
-    const previous = conversations.find(({ id }) => id === currentId);
+    const previous = conversations.find(function ({ id }) { return id === currentId; });
     const chat = {
       id: previous?.id || Date.now() + "-" + Math.random().toString(36).slice(2),
       title: previous?.title || (text || attachments[0].name).split("\n")[0].slice(0, 36),
@@ -190,8 +195,8 @@ document.getElementById("composer").addEventListener("submit", async (event) => 
         { role: "assistant", text: await askBackend(text, attachments), files: [] }
       ]
     };
-    await withStore("readwrite", (store) => store.put(chat));
-    conversations = [chat, ...conversations.filter(({ id }) => id !== chat.id)];
+    await withStore("readwrite", function (store) { return store.put(chat); });
+    conversations = [chat, ...conversations.filter(function ({ id }) { return id !== chat.id; })];
     currentId = chat.id;
     attachments = [];
     message.value = "";
@@ -208,13 +213,15 @@ document.getElementById("composer").addEventListener("submit", async (event) => 
 
 for (const kind of ["image", "video"]) {
   const input = document.getElementById(kind);
-  document.getElementById(kind + "-button").addEventListener("click", () => {
+  document.getElementById(kind + "-button").addEventListener("click", function () {
     if (!saving) input.click();
   });
-  input.addEventListener("change", () => {
+  input.addEventListener("change", function () {
     if (saving) return;
     const files = Array.from(input.files);
-    const valid = files.filter((file) => file.size > 0 && file.type.startsWith(kind + "/"));
+    const valid = files.filter(function (file) {
+      return file.size > 0 && file.type.startsWith(kind + "/");
+    });
     attachments.push(...valid);
     noticeEl.textContent = valid.length === files.length ? hint : "已跳过空文件或格式不匹配的文件。";
     input.value = "";
@@ -222,7 +229,7 @@ for (const kind of ["image", "video"]) {
   });
 }
 
-document.getElementById("voice").addEventListener("click", () => {
+document.getElementById("voice").addEventListener("click", function () {
   if (saving) return;
   if (!speechEngine) {
     noticeEl.textContent = "当前浏览器不支持语音转文字，可使用手机或电脑的键盘听写功能。";
@@ -236,19 +243,20 @@ document.getElementById("voice").addEventListener("click", () => {
 
   const session = new speechEngine();
   session.lang = "zh-CN";
-  session.onresult = ({ results, resultIndex }) => {
+  session.onresult = function ({ results, resultIndex }) {
     if (recognition !== session) return;
     const transcript = Array.from(results).slice(resultIndex)
-      .filter((result) => result.isFinal).map((result) => result[0].transcript).join("");
+      .filter(function (result) { return result.isFinal; })
+      .map(function (result) { return result[0].transcript; }).join("");
     if (transcript) message.value += (message.value ? " " : "") + transcript;
   };
-  session.onerror = ({ error }) => {
+  session.onerror = function ({ error }) {
     if (recognition !== session) return;
     noticeEl.textContent = error === "not-allowed"
       ? "请允许浏览器使用麦克风后重试。"
       : "语音识别未完成，请重试或直接输入文字。";
   };
-  session.onend = () => {
+  session.onend = function () {
     if (recognition !== session) return;
     recognition = null;
     if (noticeEl.textContent === "正在聆听…") noticeEl.textContent = hint;
@@ -268,18 +276,18 @@ document.getElementById("voice").addEventListener("click", () => {
 });
 
 document.getElementById("search").addEventListener("input", renderHistory);
-document.getElementById("new").addEventListener("click", () => switchChat(null));
-document.getElementById("toggle").addEventListener("click", () => {
+document.getElementById("new").addEventListener("click", function () { switchChat(null); });
+document.getElementById("toggle").addEventListener("click", function () {
   const open = document.getElementById("sidebar").classList.toggle("open");
   if (open) document.getElementById("search").focus();
 });
-message.addEventListener("keydown", (event) => {
+message.addEventListener("keydown", function (event) {
   if (event.key !== "Enter" || event.shiftKey || event.isComposing || event.keyCode === 229) return;
   event.preventDefault();
   document.getElementById("composer").requestSubmit();
 });
 for (const button of document.querySelectorAll("[data-prompt]")) {
-  button.addEventListener("click", () => {
+  button.addEventListener("click", function () {
     if (saving) return;
     message.value = button.dataset.prompt;
     message.focus();
