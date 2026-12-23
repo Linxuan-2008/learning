@@ -1,8 +1,8 @@
 const message = document.getElementById("message");
 const historyList = document.getElementById("history");
 const messages = document.getElementById("messages");
-const status = document.getElementById("status");
-const hint = status.textContent;
+const noticeEl = document.getElementById("status");
+const hint = noticeEl.textContent;
 const speechEngine = window.SpeechRecognition || window.webkitSpeechRecognition;
 
 let conversations = [];
@@ -43,12 +43,12 @@ function switchChat(id) {
   if (saving) return;
   recognition?.abort();
   recognition = null;
-  document.getElementById("voice").setAttribute("aria-pressed", "false");
+  document.getElementById("voice").classList.remove("recording");
   document.getElementById("voice").textContent = "语音输入";
   currentId = id;
   attachments = [];
   message.value = "";
-  status.textContent = hint;
+  noticeEl.textContent = hint;
   closeHistory();
   render();
   if (id === null) message.focus();
@@ -69,7 +69,7 @@ function renderHistory() {
   for (const chat of matches) {
     const button = create("button", chat.title);
     button.title = chat.title;
-    if (chat.id === currentId) button.setAttribute("aria-current", "true");
+    if (chat.id === currentId) button.classList.add("active");
     button.addEventListener("click", () => switchChat(chat.id));
     historyList.append(button);
   }
@@ -136,7 +136,7 @@ async function loadHistory() {
       .sort((a, b) => b.updated - a.updated);
     renderHistory();
   } catch {
-    status.textContent = "无法读取浏览器历史记录。";
+    noticeEl.textContent = "无法读取浏览器历史记录。";
   }
 }
 
@@ -170,7 +170,7 @@ document.getElementById("composer").addEventListener("submit", async (event) => 
   const text = message.value.trim();
   if (saving || (!text && !attachments.length)) return;
   if (recognition) {
-    status.textContent = "请结束语音输入，等待转写完成后再发送。";
+    noticeEl.textContent = "请结束语音输入，等待转写完成后再发送。";
     return;
   }
 
@@ -195,10 +195,10 @@ document.getElementById("composer").addEventListener("submit", async (event) => 
     currentId = chat.id;
     attachments = [];
     message.value = "";
-    status.textContent = hint;
+    noticeEl.textContent = hint;
     render();
   } catch {
-    status.textContent = "消息未保存。请检查浏览器存储空间，或移除较大的附件后重试。";
+    noticeEl.textContent = "消息未保存。请检查浏览器存储空间，或移除较大的附件后重试。";
   } finally {
     saving = false;
     document.getElementById("send").disabled = false;
@@ -216,7 +216,7 @@ for (const kind of ["image", "video"]) {
     const files = Array.from(input.files);
     const valid = files.filter((file) => file.size > 0 && file.type.startsWith(kind + "/"));
     attachments.push(...valid);
-    status.textContent = valid.length === files.length ? hint : "已跳过空文件或格式不匹配的文件。";
+    noticeEl.textContent = valid.length === files.length ? hint : "已跳过空文件或格式不匹配的文件。";
     input.value = "";
     renderAttachments();
   });
@@ -225,7 +225,7 @@ for (const kind of ["image", "video"]) {
 document.getElementById("voice").addEventListener("click", () => {
   if (saving) return;
   if (!speechEngine) {
-    status.textContent = "当前浏览器不支持语音转文字，可使用手机或电脑的键盘听写功能。";
+    noticeEl.textContent = "当前浏览器不支持语音转文字，可使用手机或电脑的键盘听写功能。";
     return;
   }
   const button = document.getElementById("voice");
@@ -244,26 +244,26 @@ document.getElementById("voice").addEventListener("click", () => {
   };
   session.onerror = ({ error }) => {
     if (recognition !== session) return;
-    status.textContent = error === "not-allowed"
+    noticeEl.textContent = error === "not-allowed"
       ? "请允许浏览器使用麦克风后重试。"
       : "语音识别未完成，请重试或直接输入文字。";
   };
   session.onend = () => {
     if (recognition !== session) return;
     recognition = null;
-    if (status.textContent === "正在聆听…") status.textContent = hint;
-    button.setAttribute("aria-pressed", "false");
+    if (noticeEl.textContent === "正在聆听…") noticeEl.textContent = hint;
+    button.classList.remove("recording");
     button.textContent = "语音输入";
   };
   try {
     recognition = session;
     session.start();
-    status.textContent = "正在聆听…";
-    button.setAttribute("aria-pressed", "true");
+    noticeEl.textContent = "正在聆听…";
+    button.classList.add("recording");
     button.textContent = "结束语音";
   } catch {
     recognition = null;
-    status.textContent = "无法启动麦克风，请检查浏览器权限。";
+    noticeEl.textContent = "无法启动麦克风，请检查浏览器权限。";
   }
 });
 

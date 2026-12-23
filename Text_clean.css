@@ -132,7 +132,7 @@ nav button {
 }
 
 nav button:hover,
-nav button[aria-current=true] {
+nav button.active {
   background: #dceade;
 }
 
@@ -326,7 +326,7 @@ textarea {
   margin-left: auto;
 }
 
-.actions button[aria-pressed=true] {
+.actions button.recording {
   background: #e8f1e9!important;
 }
 
