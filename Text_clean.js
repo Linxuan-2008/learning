@@ -37,10 +37,6 @@ function create(tag, content) {
   return element;
 }
 
-function closeHistory() {
-  document.getElementById("sidebar").classList.remove("open");
-}
-
 function switchChat(id) {
   if (saving) return;
   recognition?.abort();
@@ -51,7 +47,6 @@ function switchChat(id) {
   attachments = [];
   message.value = "";
   noticeEl.textContent = hint;
-  closeHistory();
   render();
   if (id === null) message.focus();
 }
@@ -232,7 +227,7 @@ for (const kind of ["image", "video"]) {
 document.getElementById("voice").addEventListener("click", function () {
   if (saving) return;
   if (!speechEngine) {
-    noticeEl.textContent = "当前浏览器不支持语音转文字，可使用手机或电脑的键盘听写功能。";
+    noticeEl.textContent = "当前浏览器不支持语音转文字，可使用键盘听写功能。";
     return;
   }
   const button = document.getElementById("voice");
@@ -277,10 +272,6 @@ document.getElementById("voice").addEventListener("click", function () {
 
 document.getElementById("search").addEventListener("input", renderHistory);
 document.getElementById("new").addEventListener("click", function () { switchChat(null); });
-document.getElementById("toggle").addEventListener("click", function () {
-  const open = document.getElementById("sidebar").classList.toggle("open");
-  if (open) document.getElementById("search").focus();
-});
 message.addEventListener("keydown", function (event) {
   if (event.key !== "Enter" || event.shiftKey || event.isComposing || event.keyCode === 229) return;
   event.preventDefault();

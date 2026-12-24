@@ -21,7 +21,6 @@ body {
   display: grid;
   grid-template-columns: 264px minmax(0,1fr);/*网格列数和宽度的设置*/
   height: 100vh;
-  height: 100dvh;
 }
 
 button,
@@ -154,7 +153,7 @@ header {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 16px clamp(18px,4vw,48px);
+  padding: 16px 48px;
   border-bottom: 1px solid var(--line);
   min-height: 65px;
 }
@@ -173,10 +172,6 @@ header strong {
   border-radius: 20px;
   padding: 5px 10px;
   font-size: .8125rem;
-}
-
-#toggle {
-  display: none;
 }
 
 .scroll {
@@ -202,7 +197,7 @@ header strong {
 }
 
 h1 {
-  font-size: clamp(1.65rem,4vw,2.55rem);
+  font-size: 2.55rem;
   margin: 0;
   letter-spacing: -.04em;
 }
@@ -216,7 +211,6 @@ h1 {
 .actions {
   display: flex;
   gap: 8px;
-  flex-wrap: wrap;
   align-items: center;
 }
 
@@ -226,7 +220,6 @@ h1 {
 
 .suggestions button,
 .actions button:not(#send),
-#toggle,
 #attachments button {
   border: 1px solid var(--line);
   background: #fff;
@@ -296,7 +289,7 @@ h1 {
 
 .composer-wrap {
   padding-top: 10px;
-  padding-bottom: max(4px,env(safe-area-inset-bottom));
+  padding-bottom: 4px;
 }
 
 form {
@@ -341,7 +334,6 @@ textarea {
 #attachments {
   display: flex;
   gap: 8px;
-  flex-wrap: wrap;
   margin-bottom: 8px;
 }
 
