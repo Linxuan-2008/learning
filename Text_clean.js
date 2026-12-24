@@ -3,8 +3,8 @@ const historyList = document.getElementById("history");
 const messages = document.getElementById("messages");
 const noticeEl = document.getElementById("status");
 const hint = noticeEl.textContent;
-
 const speechEngine = window.SpeechRecognition || window.webkitSpeechRecognition;
+
 let conversations = [];
 let currentId = null;
 let attachments = [];
@@ -52,7 +52,11 @@ function switchChat(id) {
 }
 
 function renderHistory() {
-  const query = document.getElementById("search").value.trim().toLowerCase();
+  // 【拆开版】原链式：document.getElementById("search").value.trim().toLowerCase()
+  const searchInput = document.getElementById("search");
+  const rawText = searchInput.value;
+  const trimmedText = rawText.trim();
+  const query = trimmedText.toLowerCase();
   const matches = conversations.filter(function ({ title, messages }) {
     return title.toLowerCase().includes(query) || messages.some(function ({ text, files }) {
       return text.toLowerCase().includes(query) || files.some(function (file) {
@@ -132,8 +136,10 @@ function render() {
 
 async function loadHistory() {
   try {
-    conversations = (await withStore("readonly", function (store) { return store.getAll(); }))
-      .sort(function (a, b) { return b.updated - a.updated; });
+    // 【拆开版】原链式：(await withStore(...)).sort(...)
+    const allChats = await withStore("readonly", function (store) { return store.getAll(); });
+    allChats.sort(function (a, b) { return b.updated - a.updated; });
+    conversations = allChats;
     renderHistory();
   } catch {
     noticeEl.textContent = "无法读取浏览器历史记录。";
@@ -180,9 +186,16 @@ document.getElementById("composer").addEventListener("submit", async function (e
   try {
     await ready;
     const previous = conversations.find(function ({ id }) { return id === currentId; });
+    // 【拆开版】原链式：Math.random().toString(36).slice(2) 与 .split("\n")[0].slice(0, 36)
+    const randomValue = Math.random();
+    const randomText = randomValue.toString(36);
+    const randomPart = randomText.slice(2);
+    const titleText = text || attachments[0].name;
+    const titleFirstLine = titleText.split("\n")[0];
+    const shortTitle = titleFirstLine.slice(0, 36);
     const chat = {
-      id: previous?.id || Date.now() + "-" + Math.random().toString(36).slice(2),
-      title: previous?.title || (text || attachments[0].name).split("\n")[0].slice(0, 36),
+      id: previous?.id || Date.now() + "-" + randomPart,
+      title: previous?.title || shortTitle,
       updated: Date.now(),
       messages: [
         ...(previous?.messages || []),
@@ -240,9 +253,12 @@ document.getElementById("voice").addEventListener("click", function () {
   session.lang = "zh-CN";
   session.onresult = function ({ results, resultIndex }) {
     if (recognition !== session) return;
-    const transcript = Array.from(results).slice(resultIndex)
-      .filter(function (result) { return result.isFinal; })
-      .map(function (result) { return result[0].transcript; }).join("");
+    // 【拆开版】原链式：Array.from(results).slice(...).filter(...).map(...).join("")
+    const allResults = Array.from(results);
+    const newResults = allResults.slice(resultIndex);
+    const finalResults = newResults.filter(function (result) { return result.isFinal; });
+    const texts = finalResults.map(function (result) { return result[0].transcript; });
+    const transcript = texts.join("");
     if (transcript) message.value += (message.value ? " " : "") + transcript;
   };
   session.onerror = function ({ error }) {
