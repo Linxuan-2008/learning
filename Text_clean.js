@@ -250,7 +250,6 @@ document.getElementById("voice").addEventListener("click", function () {
   }
 
   const session = new speechEngine();
-  session.lang = "zh-CN";
   session.onresult = function ({ results, resultIndex }) {
     if (recognition !== session) return;
     // 【拆开版】原链式：Array.from(results).slice(...).filter(...).map(...).join("")
