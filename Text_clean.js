@@ -3,8 +3,8 @@ const historyList = document.getElementById("history");
 const messages = document.getElementById("messages");
 const noticeEl = document.getElementById("status");
 const hint = noticeEl.textContent;
-const speechEngine = window.SpeechRecognition || window.webkitSpeechRecognition;
 
+const speechEngine = window.SpeechRecognition || window.webkitSpeechRecognition;
 let conversations = [];
 let currentId = null;
 let attachments = [];
